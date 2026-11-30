@@ -1,0 +1,5 @@
+A reverse-engineered libusb-1.0 driver for the WCH BLE Analyzer Pro - a
+cheap USB BLE 5.1 sniffer built around three CH582F RISC-V MCUs and a
+CH334 hub. Each MCU gets its own advertising channel (37 / 38 / 39), so
+you capture the entire BLE advertising spectrum simultaneously. Output
+is a standard pcap that Wireshark opens without plugins.
