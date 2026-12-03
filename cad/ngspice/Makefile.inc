@@ -1,4 +1,4 @@
-V ?=			45.2
+V ?=			47
 
 DISTNAME ?=		ngspice-${V}
 
