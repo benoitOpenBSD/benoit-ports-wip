@@ -1,6 +1,6 @@
 COMMENT =	circuit simulation program
 
-V =		24.4.0
+V =		24.4.1
 DISTNAME =	qucs-s-${V}
 
 CATEGORIES =	cad
