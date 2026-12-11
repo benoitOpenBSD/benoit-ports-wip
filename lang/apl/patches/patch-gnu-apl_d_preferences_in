@@ -9,7 +9,7 @@ Index: gnu-apl.d/preferences.in
 +# Color         ANSI (default)
  # Color 	CURSES
 -# Color 	No
-+  Color 	No
++Color 	No
  #
  # If you want to disable coloring initially, but switch to curses if the
  # command ]COLOR (or the equivalent but now obsolete command ]XTERM)
@@ -20,7 +20,7 @@ Index: gnu-apl.d/preferences.in
 -  SharedVars    Enabled	    (default)
 -# SharedVars    Disabled
 +# SharedVars    Enabled	    (default)
-+  SharedVars    Disabled
++SharedVars    Disabled
  
  
  ###############################################################################

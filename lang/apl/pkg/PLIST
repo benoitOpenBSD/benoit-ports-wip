@@ -3,8 +3,9 @@
 @bin bin/APserver
 @bin bin/Gtk_server
 @bin bin/apl
+bin/integral.py
 @info info/apl-library.info
-@info info/apl.info
+@comment info/apl.info
 @info info/libapl.info
 lib/apl/
 lib/apl/doc/
@@ -49,16 +50,6 @@ lib/apl/lib_template_OP2.la
 @static-lib lib/apl/libemacs.a
 lib/apl/libemacs.la
 @lib lib/apl/libemacs.so.${LIBemacs_VERSION}
-lib/apl/workspaces/
-lib/apl/workspaces/APL_CGI.apl
-lib/apl/workspaces/RUBIK.apl
-lib/apl/workspaces/SCRIPT.apl
-lib/apl/workspaces/Scalar2.apl
-lib/apl/workspaces/Scalar3.apl
-lib/apl/workspaces/ScalarBenchmark.apl
-lib/apl/workspaces/Simple_SQL.apl
-lib/apl/workspaces/sudoku.apl
-lib/apl/workspaces/sudoku_DLX.apl
 lib/apl/wslib3/
 lib/apl/wslib3/DALY/
 lib/apl/wslib3/DALY/README.md
@@ -109,6 +100,7 @@ lib/apl/wslib5/DALY/wsinit.apl
 lib/apl/wslib5/FILE_IO.apl
 lib/apl/wslib5/FILE_IO1.apl
 lib/apl/wslib5/HTML.apl
+lib/apl/wslib5/ISO-13751.apl
 lib/apl/wslib5/SQL.apl
 lib/apl/wslib5/iso-apl-cf/
 lib/apl/wslib5/iso-apl-cf/AUTHORS
@@ -120,7 +112,7 @@ lib/apl/wslib5/iso-apl-cf/iso_cf.apl
 lib/apl/wslib5/iso-apl-cf/perf.apl
 lib/apl/wslib5/iso-apl-cf/test.apl
 @man man/man1/apl.1
-share/doc/apl/
+@info share/doc/apl/
 share/doc/apl/APL-Communication-Cookbook.asciidoc
 share/doc/apl/APL-Communication-Cookbook.html
 share/doc/apl/APL-on-Macintosh.pdf
@@ -139,8 +131,11 @@ share/doc/apl/GNU-APL-Performance.asciidoc
 share/doc/apl/GNU-APL-Performance.html
 share/doc/apl/GNU-APL-Troubleshooting.asciidoc
 share/doc/apl/GNU-APL-Troubleshooting.html
+share/doc/apl/GNU-APL-Windows-11.asciidoc
+share/doc/apl/GNU-APL-Windows-11.html
 share/doc/apl/LApack-primer.asciidoc
 share/doc/apl/LApack-primer.html
+share/doc/apl/MX_distributions.png
 share/doc/apl/PLOT_circle.png
 share/doc/apl/PLOT_zigzag.png
 share/doc/apl/Parallel-APL.asciidoc
@@ -163,8 +158,10 @@ share/doc/apl/README-7-more-info
 share/doc/apl/README-8-parallel
 share/doc/apl/README-9-post-installation
 share/doc/apl/SQL.apl
+share/doc/apl/apl-info.css
 share/doc/apl/apl.1
 share/doc/apl/apl.html
+@comment share/doc/apl/apl.info
 share/doc/apl/apl.texi
 share/doc/apl/apl_js.apache2
 share/doc/apl/apl_js.html
@@ -182,6 +179,7 @@ share/doc/apl/glade-7.png
 share/doc/apl/glade-8.png
 share/doc/apl/glade-9.png
 share/doc/apl/libapl.html
+@info share/doc/apl/libapl.info
 share/doc/apl/libapl.texi
 share/doc/apl/wsock.js
 share/examples/apl/

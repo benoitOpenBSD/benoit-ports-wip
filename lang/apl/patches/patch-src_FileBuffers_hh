@@ -1,0 +1,55 @@
+Fix SIGSEGV on OpenBSD with libc++19.  The custom filebufs used for APL
+output are never opened, and libc++'s basic_filebuf::xsputn() then calls
+fwrite() with a NULL FILE*.  Route characters through overflow().
+
+Index: src/FileBuffers.hh
+--- src/FileBuffers.hh.orig
++++ src/FileBuffers.hh
+@@ -31,6 +31,15 @@
+ {
+    /// overloaded filebuf::overflow
+    virtual int overflow(int c);
++
++   /// libc++19 filebuf::xsputn() calls fwrite() with a null FILE* on a
++   /// filebuf that was never opened; route characters through overflow().
++   virtual streamsize
++   xsputn(const char * s, streamsize n)
++      {
++        for (streamsize i = 0; i < n; ++i)   overflow(s[i]);
++        return n;
++      }
+ };
+ extern CinOut_filebuf CIN_filebuf;
+ //============================================================================
+@@ -41,6 +50,15 @@
+    /// overloaded filebuf::overflow()
+    virtual int overflow(int c);
+
++   /// libc++19 filebuf::xsputn() calls fwrite() with a null FILE* on a
++   /// filebuf that was never opened; route characters through overflow().
++   virtual streamsize
++   xsputn(const char * s, streamsize n)
++      {
++        for (streamsize i = 0; i < n; ++i)   overflow(s[i]);
++        return n;
++      }
++
+ public:
+    /// constructor
+    ErrOut_filebuf()
+@@ -100,6 +118,15 @@
+    /// overloaded filebuf::overflow()
+    virtual int overflow(int c);
+
++   /// libc++19 filebuf::xsputn() calls fwrite() with a null FILE* on a
++   /// filebuf that was never opened; route characters through overflow().
++   virtual streamsize
++   xsputn(const char * s, streamsize n)
++      {
++        for (streamsize i = 0; i < n; ++i)   overflow(s[i]);
++        return n;
++      }
++
+    /// return true iff 0-terminated strings apl and ref differ
+    /// at \b pos
+    bool different(const UTF8 * apl, const UTF8 * ref, size_t & pos);
