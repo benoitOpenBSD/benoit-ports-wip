@@ -1,6 +1,6 @@
 COMMENT =		Dragon and CoCo emulator
 
-DISTNAME =		xroar-1.3.1
+DISTNAME =		xroar-1.13.1
 
 CATEGORIES =		emulators
 
@@ -46,7 +46,7 @@ ALL_TARGET =		all html
 INSTALL_TARGET =	install install-html
 
 post-install:
-	${INSTALL_DATA} ${WRKDIST}/doc/*.png ${WRKDIST}/doc/*.pdf \
+	${INSTALL_DATA} ${WRKDIST}/doc/*.pdf \
 		${PREFIX}/share/doc/xroar
 
 .include <bsd.port.mk>
