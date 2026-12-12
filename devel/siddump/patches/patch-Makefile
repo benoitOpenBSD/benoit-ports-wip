@@ -1,6 +1,6 @@
---- Makefile.orig	Thu Mar  7 22:40:02 2019
-+++ Makefile	Thu Mar  7 22:41:58 2019
-@@ -1,8 +1,8 @@
+--- Makefile.orig.port	Mon Aug 10 10:39:21 2026
++++ Makefile	Sat Dec 12 15:05:52 2026
+@@ -1,9 +1,9 @@
 -CC=gcc
 -CXX=g++
 -CFLAGS+=-O3 -Wall
@@ -8,9 +8,9 @@
 +CXX=c++
 +CFLAGS+=-Wall
  CXXFLAGS=$(CFLAGS)
+ LDFLAGS+=-lm
  
 -siddump.exe: siddump.o cpu.o
--	gcc -o $@ $^
 +siddump: siddump.o cpu.o
-+	${CC} -o $@ $^ -lm
+ 	$(CC) -o $@ $^ $(LDFLAGS)
  	strip $@

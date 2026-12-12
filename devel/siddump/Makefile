@@ -1,7 +1,7 @@
 
 COMMENT =		C64 music debug output utility
 
-DISTNAME =		siddump-20201004
+DISTNAME =		siddump-v1.11-20260810
 CATEGORIES =		devel
 
 MAINTAINER =		Benoit Lecocq <benoit@openbsd.org>
@@ -15,7 +15,7 @@ HOMEPAGE =		https://github.com/cadaver/siddump
 
 GH_ACCOUNT =		cadaver
 GH_PROJECT =		siddump
-GH_COMMIT =		ef58ac47edcf35e6ef09aa17b5c23ea4bb9a079d
+GH_COMMIT =		6df5e1d3080efb057b35c7cd874bacc8be7eb292
 
 WANTLIB +=		c m
 
