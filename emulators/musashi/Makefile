@@ -1,7 +1,7 @@
 
 COMMENT =		portable Motorola M680x0 processor emulation engine
 
-DISTNAME =		musashi-4.10pl20210816
+DISTNAME =		musashi-4.10pl20260308
 CATEGORIES =		emulators
 
 MAINTAINER =		Benoit Lecocq <benoit@openbsd.org>
@@ -15,7 +15,7 @@ HOMEPAGE =		https://github.com/kstenerud/Musashi
 
 GH_ACCOUNT =		kstenerud
 GH_PROJECT =		Musashi
-GH_COMMIT =		fc7a6fc602e2fbcd24851670a5242358765feacf
+GH_COMMIT =		313ebf1bd9f4d0d93341eb5ce21fd8a119e9dbdd
 
 WANTLIB +=		c
 

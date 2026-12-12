@@ -1,12 +1,11 @@
-$OpenBSD$
---- Makefile.orig	Sun Jun 14 10:40:13 2020
-+++ Makefile	Sat May  8 10:46:44 2021
+--- Makefile.orig.port	Sun Mar  8 08:47:58 2026
++++ Makefile	Sat Dec 12 12:46:25 2026
 @@ -12,7 +12,7 @@
  .CFILES   = $(MAINFILES) $(OSDFILES) $(MUSASHIFILES) $(MUSASHIGENCFILES)
  .OFILES   = $(.CFILES:%.c=%.o)
  
 -CC        = gcc
 +CC        = cc
- WARNINGS  = -Wall -Wextra -pedantic
+ WARNINGS  = -Wall -Wextra -pedantic -g
  CFLAGS    = $(WARNINGS)
  LFLAGS    = $(WARNINGS)
