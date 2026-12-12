@@ -15,7 +15,7 @@ HOMEPAGE =		https://github.com/SteveFosdick/dis6502
 
 GH_ACCOUNT =		SteveFosdick
 GH_PROJECT =		dis6502
-GH_COMMIT =		8b76f003e7a5e5466d055e4fbd976f2501a7dd5e
+GH_COMMIT =		219b01176239b16e500a35b71fbbb4974d8f0a9f
 
 WANTLIB +=		c
 

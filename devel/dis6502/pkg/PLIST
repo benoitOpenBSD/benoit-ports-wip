@@ -1,3 +1,2 @@
-@comment $OpenBSD: PLIST,v$
 @bin bin/dis6502
 @man man/man1/dis6502.1

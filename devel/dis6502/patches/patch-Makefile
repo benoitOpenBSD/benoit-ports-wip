@@ -1,6 +1,5 @@
-$OpenBSD$
---- Makefile.orig	Wed Nov 18 19:43:08 2020
-+++ Makefile	Sat Dec 19 09:48:32 2020
+--- Makefile.orig.port	Mon Mar 31 02:07:21 2025
++++ Makefile	Sat Dec 12 15:01:29 2026
 @@ -31,7 +31,7 @@
  #STATIC=1
  
@@ -19,12 +18,9 @@ $OpenBSD$
  endif
  
  ifdef EFENCE
-@@ -84,9 +84,9 @@
- all: $(TARGETS)
- 
+@@ -86,7 +86,7 @@
  dis6502.1: dis.rst
--	rst2man.py dis.rst >$@
-+	rst2man dis.rst >$@
+ 	rst2man dis.rst >$@
  dis6502.man: dis6502.1
 -	nroff -man dis6502.1 >$@
 +	mandoc -man dis6502.1 >$@
