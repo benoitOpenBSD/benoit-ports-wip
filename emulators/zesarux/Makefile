@@ -2,7 +2,7 @@
 COMMENT =		a ZX Second-Emulator And Released for UniX
 
 DISTNAME =		zesarux
-PKGNAME =		zesarux-v11.0-240927
+PKGNAME =		zesarux-v13.1-beta1-261212
 CATEGORIES =		emulators
 
 MAINTAINER =		Benoit Lecocq <benoit@openbsd.org>
@@ -16,7 +16,7 @@ HOMEPAGE =		https://github.com/chernandezba/zesarux
 
 GH_ACCOUNT =		chernandezba
 GH_PROJECT =		zesarux
-GH_COMMIT =		a0b95f6fa5cd5ffd4d508cbfc48318afef69129c
+GH_COMMIT =		ed80b7e1cf95f5196ce061c93c766887e4682558
 
 WANTLIB +=		c m curses
 
@@ -25,6 +25,6 @@ WANTLIB +=		c m curses
 #NO_TEST =		Yes
 	
 do-build:
-	cd ${WRKBUILD}/RunCPM && ${GMAKE} posix build
+	cd ${WRKBUILD}/src && ./configure
 
 .include <bsd.port.mk>
