@@ -1,7 +1,7 @@
 
 COMMENT =		es40 emulator
 
-DISTNAME =		es40-20230707
+DISTNAME =		es40-20261212
 CATEGORIES =		emulators
 
 MAINTAINER =		Benoit Lecocq <benoit@openbsd.org>
@@ -13,7 +13,7 @@ HOMEPAGE =		https://github.com/gdwnldsKSC/es40
 
 GH_ACCOUNT =		gdwnldsKSC
 GH_PROJECT =		es40
-GH_COMMIT =		9d4ac0193b7fefca7ce2575f63cc786e05787e13
+GH_COMMIT =		19f3dd3703ad1f8682cffa0d7340ac31739ed870
 
 WANTLIB +=		c util X11
 
