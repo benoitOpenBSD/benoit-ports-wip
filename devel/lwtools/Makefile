@@ -1,7 +1,7 @@
 
 COMMENT =		cross-development tools for the Motorola 6809/Hitachi 6309
 
-DISTNAME =		lwtools-4.25
+DISTNAME =		lwtools-4.26
 CATEGORIES =		devel
 
 MAINTAINER =		Benoit Lecocq <benoit@openbsd.org>
