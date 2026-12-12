@@ -1,7 +1,7 @@
 
 COMMENT =		m68k machine emulator for Python based on Musashi
 
-MODPY_DISTV =		0.4.1
+MODPY_DISTV =		0.5.2
 GH_ACCOUNT =		cnvogelg
 GH_PROJECT =		machine68k
 GH_TAGNAME =		${MODPY_DISTV}
