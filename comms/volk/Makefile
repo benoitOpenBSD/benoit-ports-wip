@@ -2,7 +2,7 @@
 COMMENT =	the Vector Optimized Library
 
 # git clone --recursive --branch v3.1.2 https://github.com/gnuradio/volk.git
-DISTNAME =	volk-3.1.2
+DISTNAME =	volk-3.3.0
 #GH_ACCOUNT =	gnuradio
 #GH_PROJECT =	volk
 #GH_TAGNAME =	v3.1.2

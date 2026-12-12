@@ -16,6 +16,7 @@ include/volk/volk_16i_max_star_16i.h
 include/volk/volk_16i_max_star_horizontal_16i.h
 include/volk/volk_16i_permute_and_scalar_add.h
 include/volk/volk_16i_s32f_convert_32f.h
+include/volk/volk_16i_x2_add_saturated_16i.h
 include/volk/volk_16i_x4_quad_max_star_16i.h
 include/volk/volk_16i_x5_add_quad_16i_x4.h
 include/volk/volk_16ic_convert_32fc.h
@@ -30,6 +31,7 @@ include/volk/volk_16ic_x2_dot_prod_16ic.h
 include/volk/volk_16ic_x2_multiply_16ic.h
 include/volk/volk_16u_byteswap.h
 include/volk/volk_16u_byteswappuppet_16u.h
+include/volk/volk_16u_x2_add_saturated_16u.h
 include/volk/volk_32f_64f_add_64f.h
 include/volk/volk_32f_64f_multiply_64f.h
 include/volk/volk_32f_8u_polarbutterfly_32f.h
@@ -51,6 +53,7 @@ include/volk/volk_32f_index_min_32u.h
 include/volk/volk_32f_invsqrt_32f.h
 include/volk/volk_32f_log2_32f.h
 include/volk/volk_32f_null_32f.h
+include/volk/volk_32f_reciprocal_32f.h
 include/volk/volk_32f_s32f_32f_fm_detect_32f.h
 include/volk/volk_32f_s32f_add_32f.h
 include/volk/volk_32f_s32f_calc_spectral_noise_floor_32f.h
@@ -68,6 +71,7 @@ include/volk/volk_32f_s32f_stddev_32f.h
 include/volk/volk_32f_s32f_x2_clamp_32f.h
 include/volk/volk_32f_s32f_x2_convert_8u.h
 include/volk/volk_32f_sin_32f.h
+include/volk/volk_32f_sincos_32f_x2.h
 include/volk/volk_32f_sqrt_32f.h
 include/volk/volk_32f_stddev_and_mean_32f_x2.h
 include/volk/volk_32f_tan_32f.h
@@ -135,6 +139,7 @@ include/volk/volk_32u_popcntpuppet_32u.h
 include/volk/volk_32u_reverse_32u.h
 include/volk/volk_64f_convert_32f.h
 include/volk/volk_64f_x2_add_64f.h
+include/volk/volk_64f_x2_dot_prod_64f.h
 include/volk/volk_64f_x2_max_64f.h
 include/volk/volk_64f_x2_min_64f.h
 include/volk/volk_64f_x2_multiply_64f.h
@@ -144,6 +149,7 @@ include/volk/volk_64u_popcnt.h
 include/volk/volk_64u_popcntpuppet_64u.h
 include/volk/volk_8i_convert_16i.h
 include/volk/volk_8i_s32f_convert_32f.h
+include/volk/volk_8i_x2_add_saturated_8i.h
 include/volk/volk_8ic_deinterleave_16i_x2.h
 include/volk/volk_8ic_deinterleave_real_16i.h
 include/volk/volk_8ic_deinterleave_real_8i.h
@@ -152,6 +158,7 @@ include/volk/volk_8ic_s32f_deinterleave_real_32f.h
 include/volk/volk_8ic_x2_multiply_conjugate_16ic.h
 include/volk/volk_8ic_x2_s32f_multiply_conjugate_32fc.h
 include/volk/volk_8u_conv_k7_r2puppet_8u.h
+include/volk/volk_8u_x2_add_saturated_8u.h
 include/volk/volk_8u_x2_encodeframepolar_8u.h
 include/volk/volk_8u_x3_encodepolar_8u_x2.h
 include/volk/volk_8u_x3_encodepolarpuppet_8u.h
@@ -159,6 +166,7 @@ include/volk/volk_8u_x4_conv_k7_r2_8u.h
 include/volk/volk_alloc.hh
 include/volk/volk_avx2_fma_intrinsics.h
 include/volk/volk_avx2_intrinsics.h
+include/volk/volk_avx512_intrinsics.h
 include/volk/volk_avx_intrinsics.h
 include/volk/volk_common.h
 include/volk/volk_complex.h
@@ -179,6 +187,8 @@ lib/cmake/volk/VolkTargets${MODCMAKE_BUILD_SUFFIX}
 lib/cmake/volk/VolkTargets.cmake
 @lib lib/libvolk.so.${LIBvolk_VERSION}
 lib/pkgconfig/volk.pc
+lib/python${MODPY_VERSION}/
+lib/python${MODPY_VERSION}/site-packages/
 lib/python${MODPY_VERSION}/site-packages/volk_modtool/
 lib/python${MODPY_VERSION}/site-packages/volk_modtool/__init__.py
 lib/python${MODPY_VERSION}/site-packages/volk_modtool/__init__.pyc
