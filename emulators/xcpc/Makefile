@@ -1,7 +1,7 @@
 
 COMMENT =		amstrad CPC emulator
 
-DISTNAME =		xcpc-0.50.0
+DISTNAME =		xcpc-0.53.0
 CATEGORIES =		emulators
 
 MAINTAINER =		Benoit Lecocq <benoit@openbsd.org>
