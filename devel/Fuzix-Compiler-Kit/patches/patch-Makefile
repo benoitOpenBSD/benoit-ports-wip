@@ -1,0 +1,176 @@
+--- Makefile.orig	Mon Dec 14 07:59:42 2026
++++ Makefile	Mon Dec 14 08:02:36 2026
+@@ -58,7 +58,7 @@
+ OBJS20 = backend.o backend-hc08.o backend-byte.o
+ OBJS21 = backend.o backend-gb.o backend-byte.o
+ 
+-CFLAGS = -Wall -pedantic -g3 -DLIBPATH="\"$(CCROOT)/lib\"" -DBINPATH="\"$(CCROOT)/bin\""
++CFLAGS = -Wall -pedantic  -DLIBPATH="\"$(CCROOT)/lib\"" -DBINPATH="\"$(CCROOT)/bin\""
+ 
+ INC0 = token.h
+ INC1 = body.h compiler.h declaration.h enum.h error.h expression.h header.h \
+@@ -80,124 +80,124 @@
+ 	(cd Preprocessor; make)
+ 
+ cc:	cc.o
+-	gcc -g3 $< -o cc
++	cc  $< -o cc
+ 
+ cc0:	$(OBJS0)
+-	gcc -g3 $(OBJS0) -o cc0
++	cc  $(OBJS0) -o cc0
+ 
+ cc1.8080:$(OBJS1) target-8080.o
+-	gcc -g3 $(OBJS1) target-8080.o -o cc1.8080
++	cc  $(OBJS1) target-8080.o -o cc1.8080
+ 
+ cc1.8086:$(OBJS1) target-8086.o
+-	gcc -g3 $(OBJS1) target-8086.o -o cc1.8086
++	cc  $(OBJS1) target-8086.o -o cc1.8086
+ 
+ cc1.z80:$(OBJS1) target-z80.o
+-	gcc -g3 $(OBJS1) target-z80.o -o cc1.z80
++	cc  $(OBJS1) target-z80.o -o cc1.z80
+ 
+ cc1.thread:$(OBJS1) target-threadcode.o
+-	gcc -g3 $(OBJS1) target-threadcode.o -o cc1.thread
++	cc  $(OBJS1) target-threadcode.o -o cc1.thread
+ 
+ cc1.byte:$(OBJS1) target-bytecode.o
+-	gcc -g3 $(OBJS1) target-bytecode.o -o cc1.byte
++	cc  $(OBJS1) target-bytecode.o -o cc1.byte
+ 
+ cc1.6502:$(OBJS1) target-6502.o
+-	gcc -g3 $(OBJS1) target-6502.o -o cc1.6502
++	cc  $(OBJS1) target-6502.o -o cc1.6502
+ 
+ cc1.65c816:$(OBJS1) target-65c816.o
+-	gcc -g3 $(OBJS1) target-65c816.o -o cc1.65c816
++	cc  $(OBJS1) target-65c816.o -o cc1.65c816
+ 
+ cc1.z8:$(OBJS1) target-z8.o
+-	gcc -g3 $(OBJS1) target-z8.o -o cc1.z8
++	cc  $(OBJS1) target-z8.o -o cc1.z8
+ 
+ cc1.super8:$(OBJS1) target-super8.o
+-	gcc -g3 $(OBJS1) target-super8.o -o cc1.super8
++	cc  $(OBJS1) target-super8.o -o cc1.super8
+ 
+ cc1.1802:$(OBJS1) target-1802.o
+-	gcc -g3 $(OBJS1) target-1802.o -o cc1.1802
++	cc  $(OBJS1) target-1802.o -o cc1.1802
+ 
+ cc1.6800:$(OBJS1) target-6800.o
+-	gcc -g3 $(OBJS1) target-6800.o -o cc1.6800
++	cc  $(OBJS1) target-6800.o -o cc1.6800
+ 
+ cc1.6809:$(OBJS1) target-6800.o
+-	gcc -g3 $(OBJS1) target-6800.o -o cc1.6809
++	cc  $(OBJS1) target-6800.o -o cc1.6809
+ 
+ cc1.8070:$(OBJS1) target-8070.o
+-	gcc -g3 $(OBJS1) target-8070.o -o cc1.8070
++	cc  $(OBJS1) target-8070.o -o cc1.8070
+ 
+ cc1.ee200:$(OBJS1) target-ee200.o
+-	gcc -g3 $(OBJS1) target-ee200.o -o cc1.ee200
++	cc  $(OBJS1) target-ee200.o -o cc1.ee200
+ 
+ cc1.nova:$(OBJS1) target-nova.o
+-	gcc -g3 $(OBJS1) target-nova.o -o cc1.nova
++	cc  $(OBJS1) target-nova.o -o cc1.nova
+ 
+ cc1.ddp:$(OBJS1) target-ddp.o
+-	gcc -g3 $(OBJS1) target-ddp.o -o cc1.ddp
++	cc  $(OBJS1) target-ddp.o -o cc1.ddp
+ 
+ cc1.7000:$(OBJS1) target-tms7000.o
+-	gcc -g3 $(OBJS1) target-tms7000.o -o cc1.7000
++	cc  $(OBJS1) target-tms7000.o -o cc1.7000
+ 
+ cc1.hc08:$(OBJS1) target-hc08.o
+-	gcc -g3 $(OBJS1) target-hc08.o -o cc1.hc08
++	cc  $(OBJS1) target-hc08.o -o cc1.hc08
+ 
+ cc1.gb:$(OBJS1) target-gb.o
+-	gcc -g3 $(OBJS1) target-gb.o -o cc1.gb
++	cc  $(OBJS1) target-gb.o -o cc1.gb
+ 
+ cc2:	$(OBJS2)
+-	gcc -g3 $(OBJS2) -o cc2
++	cc  $(OBJS2) -o cc2
+ 
+ cc2.8080:	$(OBJS3)
+-	gcc -g3 $(OBJS3) -o cc2.8080
++	cc  $(OBJS3) -o cc2.8080
+ 
+ cc2.8086:	$(OBJS4)
+-	gcc -g3 $(OBJS4) -o cc2.8086
++	cc  $(OBJS4) -o cc2.8086
+ 
+ cc2.z80:	$(OBJS5)
+-	gcc -g3 $(OBJS5) -o cc2.z80
++	cc  $(OBJS5) -o cc2.z80
+ 
+ cc2.thread:	$(OBJS9)
+-	gcc -g3 $(OBJS9) -o cc2.thread
++	cc  $(OBJS9) -o cc2.thread
+ 
+ cc2.6502:	$(OBJS11)
+-	gcc -g3 $(OBJS11) -o cc2.6502
++	cc  $(OBJS11) -o cc2.6502
+ 
+ cc2.65c816:	$(OBJS12)
+-	gcc -g3 $(OBJS12) -o cc2.65c816
++	cc  $(OBJS12) -o cc2.65c816
+ 
+ cc2.z8:		$(OBJS13)
+-	gcc -g3 $(OBJS13) -o cc2.z8
++	cc  $(OBJS13) -o cc2.z8
+ 
+ cc2.super8:	$(OBJS14)
+-	gcc -g3 $(OBJS14) -o cc2.super8
++	cc  $(OBJS14) -o cc2.super8
+ 
+ cc2.1802:	$(OBJS15)
+-	gcc -g3 $(OBJS15) -o cc2.1802
++	cc  $(OBJS15) -o cc2.1802
+ 
+ cc2.6800:	$(OBJS16)
+-	gcc -g3 $(OBJS16) -o cc2.6800
++	cc  $(OBJS16) -o cc2.6800
+ 
+ cc2.6809:	$(OBJS17)
+-	gcc -g3 $(OBJS17) -o cc2.6809
++	cc  $(OBJS17) -o cc2.6809
+ 
+ cc2.8070:	$(OBJS8)
+-	gcc -g3 $(OBJS8) -o cc2.8070
++	cc  $(OBJS8) -o cc2.8070
+ 
+ cc2.ee200:	$(OBJS7)
+-	gcc -g3 $(OBJS7) -o cc2.ee200
++	cc  $(OBJS7) -o cc2.ee200
+ 
+ cc2.nova:	$(OBJS10)
+-	gcc -g3 $(OBJS10) -o cc2.nova
++	cc  $(OBJS10) -o cc2.nova
+ 
+ cc2.ddp:	$(OBJS18)
+-	gcc -g3 $(OBJS18) -o cc2.ddp
++	cc  $(OBJS18) -o cc2.ddp
+ 
+ cc2.7000:	$(OBJS19)
+-	gcc -g3 $(OBJS19) -o cc2.7000
++	cc  $(OBJS19) -o cc2.7000
+ 
+ cc2.hc08:	$(OBJS20)
+-	gcc -g3 $(OBJS20) -o cc2.hc08
++	cc  $(OBJS20) -o cc2.hc08
+ 
+ cc2.gb:		$(OBJS21)
+-	gcc -g3 $(OBJS21) -o cc2.gb
++	cc  $(OBJS21) -o cc2.gb
+ 
+ support6303:
+ 	(cd support6303; make)
