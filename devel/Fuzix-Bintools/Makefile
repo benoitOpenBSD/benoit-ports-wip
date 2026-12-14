@@ -11,7 +11,7 @@ PERMIT_PACKAGE =	Yes
 
 SITES =			${SITES_GITHUB}
 
-HOMEPAGE =		https://github.com/docbacardi/dreamass
+HOMEPAGE =		https://github.com/EtchedPixels/Fuzix-Bintools
 
 GH_ACCOUNT =		EtchedPixels
 GH_PROJECT =		Fuzix-Bintools
