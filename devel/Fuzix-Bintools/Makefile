@@ -21,5 +21,4 @@ WANTLIB +=		c
 
 USE_GMAKE =		Yes
 
-
 .include <bsd.port.mk>

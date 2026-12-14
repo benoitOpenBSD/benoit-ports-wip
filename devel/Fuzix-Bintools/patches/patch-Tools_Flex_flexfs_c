@@ -1,0 +1,68 @@
+--- Tools/Flex/flexfs.c	Sat Aug 30 18:06:19 2025
++++ Tools/Flex/flexfs.c.new	Mon Dec 14 07:23:02 2026
+@@ -11,17 +11,17 @@
+ /* FLEX stores text files in a slightly weird 'space compressed' format. This
+    is the default automatic behaviour of FLEX and done by the OS itself so
+    generally any 'text' file is in this format.
+-   
++
+    0x00 is padding (usually to the end of sector as FLEX lacks byte level
+    file sizes). It's not an EOF marker so you can APPEND files
+    0x18 works like 0xDD (no idea why!)
+    0x0D is a newline - we turn it into \n for Linux
+    0x09 is a space compression marker and followed by a byte showing the
+    number of spaces to replace it with (2-127)
+-   
++
+    We blindly obey nonsense expansion sizes, it's better to have 250 spaces
+    than an error code usually */
+-   
++
+ static uint8_t decompstate;
+ 
+ static void reset_decompress(void)
+@@ -91,7 +91,7 @@
+         if (l < 0)
+             perror("read");
+         else
+-            fprintf(stderr, "read: short read (%d,%d)->%ld.\n", track, sec, pos);
++            fprintf(stderr, "read: short read (%d,%d)->%lld.\n", track, sec, pos);
+         exit(1);
+     }
+ }
+@@ -189,7 +189,7 @@
+ 
+ static void timestamp(struct dir *d)
+ {
+-    long t = time(NULL);
++    time_t t = time(NULL);
+     struct tm *tm = localtime(&t);
+     d->day = tm->tm_mday;
+     d->month = tm->tm_mon + 1;
+@@ -222,7 +222,7 @@
+     if (sir.endtrack < 34 || sir.endsector < 9)
+         return -1;
+     printf("Mounting volume %-11.11s serial %d  %02d/%02d/%02d\n",
+-        sir.label, (sir.volh << 8) | sir.voll, 
++        sir.label, (sir.volh << 8) | sir.voll,
+         sir.day, sir.month, sir.year);
+     printf("Disk geometry is %d tracks, %d sectors per track.\n",
+         sir.endtrack + 1, sir.endsector);
+@@ -498,7 +498,7 @@
+     uint16_t *p;
+ 
+     flex_buildmap();
+-    
++
+     p = flex_map;
+ 
+     for (t = 0; t <= sir.endtrack; t++) {
+@@ -553,7 +553,7 @@
+     char *name;
+ 
+     assert(sizeof(struct dir) == 24);
+-    
++
+     while((opt = getopt(argc, argv, "lgmpdaA")) != -1) {
+         switch(opt) {
+         case 'l':
