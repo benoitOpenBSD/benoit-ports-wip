@@ -1,0 +1,76 @@
+r2130
+fix CERR segfault on macOS
+
+Index: src/Output.cc
+--- src/Output.cc.orig
++++ src/Output.cc
+@@ -120,36 +120,56 @@ char Output::ESC_InsertMode_1 [MAX_ESC_LEN] = CSI "2;"
+ char Output::ESC_Delete_1     [MAX_ESC_LEN] = CSI "3;" "\0" "~";   ///< Key Del
+ 
+ //----------------------------------------------------------------------------
+-int
+-CinOut_filebuf::overflow(int c)
++CinOut_filebuf::int_type
++CinOut_filebuf::overflow(CinOut_filebuf::int_type c)
+ {
++   // overflow(EOF) is how ostream::flush()/sync() ask "flush now, nothing
++   // new to insert" -- must never be treated as a real character (see
++   // ErrOut_filebuf::overflow() below for the historical reason this
++   // matters beyond just correctness: it also determines whether
++   // streambuf::xsputn()'s bulk-write fast path proceeds to fwrite()).
++   if (traits_type::eq_int_type(c, traits_type::eof()))
++      return traits_type::not_eof(c);
++
+ PERFORMANCE_START(cerr_perf)
+    if (!InputFile::echo_current_file())   return 0;
+ 
++const char ch = traits_type::to_char_type(c);
+    Output::set_color_mode(Output::COLM_INPUT);
+-   cerr << char(c);
++   cerr << ch;
+ PERFORMANCE_END(fs_CERR_B, cerr_perf, 1)
+ 
+-   if      (c == '\n')            Output::output_column = 0;
+-   else if ((c & 0xC0) != 0x80)   ++Output::output_column;   // unless subsequent UTF
+-   return 0;
++   if      (ch == '\n')            Output::output_column = 0;
++   else if ((ch & 0xC0) != 0x80)   ++Output::output_column;   // unless subsequent UTF
++   return traits_type::not_eof(c);
+ }
+ //----------------------------------------------------------------------------
+-int
+-ErrOut_filebuf::overflow(int c)
++ErrOut_filebuf::int_type
++ErrOut_filebuf::overflow(ErrOut_filebuf::int_type c)
+ {
++   // overflow(EOF) is how ostream::flush()/sync() ask "flush now, nothing
++   // new to insert" -- must return here rather than fall through: this is
++   // also the exact call that used to reach basic_filebuf::xsputn()'s own
++   // bulk-write fast path when this class still derived from filebuf (see
++   // the class comment in FileBuffers.hh) -- returning early, before doing
++   // anything else, is what actually matters, not merely what we'd have
++   // written for c==EOF.
++   if (traits_type::eq_int_type(c, traits_type::eof()))
++      return traits_type::not_eof(c);
++
+ PERFORMANCE_START(cerr_perf)
+ 
++const char ch = traits_type::to_char_type(c);
+    Output::set_color_mode(Output::COLM_ERROR);
+-   if (UserPreferences::uprefs.output_to_cout)   cout << char(c);
+-   else                                          cerr << char(c);
++   if (UserPreferences::uprefs.output_to_cout)   cout << ch;
++   else                                          cerr << ch;
+ 
+-   if      (c == '\n')            Output::output_column = 0;
+-   else if ((c & 0xC0) != 0x80)   ++Output::output_column;   // unless subsequent UTF
++   if      (ch == '\n')            Output::output_column = 0;
++   else if ((ch & 0xC0) != 0x80)   ++Output::output_column;   // unless subsequent UTF
+ 
+ PERFORMANCE_END(fs_CERR_B, cerr_perf, 1)
+ 
+-   return 0;
++   return traits_type::not_eof(c);
+ }
+ //----------------------------------------------------------------------------
+ void

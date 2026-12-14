@@ -1,7 +1,7 @@
 Index: gnu-apl.d/preferences.in
 --- gnu-apl.d/preferences.in.orig
 +++ gnu-apl.d/preferences.in
-@@ -65,9 +65,9 @@
+@@ -66,9 +66,9 @@
  # requires that certain environment variables (e.g. TERM) are set properly
  # and that your terminfo database contains the terminal you use.
  #
@@ -13,7 +13,7 @@ Index: gnu-apl.d/preferences.in
  #
  # If you want to disable coloring initially, but switch to curses if the
  # command ]COLOR (or the equivalent but now obsolete command ]XTERM)
-@@ -234,8 +234,8 @@
+@@ -235,8 +235,8 @@
  #
  # The corresponding command line options are --SV and --noSV
  #
@@ -24,7 +24,7 @@ Index: gnu-apl.d/preferences.in
  
  
  ###############################################################################
-@@ -360,7 +360,7 @@ BACKUP_BEFORE_SAVE  yes
+@@ -382,7 +382,7 @@ BACKUP_BEFORE_SAVE  yes
  # a (small) positive number below. Note thsat the interpreter will always
  # exit if a large number of ^Ds (or EOFs) are read within a short while.
  #

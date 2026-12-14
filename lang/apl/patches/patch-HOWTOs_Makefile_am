@@ -3,7 +3,7 @@ Disable use asciidoc and libreoffice, we don't install HOWTO anyway
 Index: HOWTOs/Makefile.am
 --- HOWTOs/Makefile.am.orig
 +++ HOWTOs/Makefile.am
-@@ -63,7 +63,7 @@ all: LApack-primer.pdf
+@@ -65,7 +65,7 @@ all: LApack-primer.pdf
  # The .html has a stupid <noscript> tag that needs to be removed
  # in order to properly display the Table of Contents.
  .asciidoc.html:
@@ -12,7 +12,7 @@ Index: HOWTOs/Makefile.am
  	else asciidoc -a icons -o $@ $< ;                    \
          sed -i 's|Cpp|C++|g'                        $@ ; \
          sed -i 's|<pre><code>|<pre>\n\n<code>|'     $@ ; \
-@@ -75,7 +75,7 @@ all: LApack-primer.pdf
+@@ -77,7 +77,7 @@ all: LApack-primer.pdf
  # use LibreOffic Writer (if installed) to convert .html to .pdf
  #
  .html.pdf:

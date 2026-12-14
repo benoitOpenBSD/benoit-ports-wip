@@ -1,0 +1,26 @@
+r2130
+fix CERR segfault on macOS
+
+Index: src/UTF8_string.cc
+--- src/UTF8_string.cc.orig
++++ src/UTF8_string.cc
+@@ -414,10 +414,15 @@ UTF8_string current;
+ 
+ }
+ //============================================================================
+-int
+-UTF8_filebuf::overflow(int c)
++UTF8_filebuf::int_type
++UTF8_filebuf::overflow(UTF8_filebuf::int_type c)
+ {
+-   data += c;
+-   return 0;
++   // overflow(EOF) means "flush, nothing to insert" -- this class has no
++   // real stream underneath (data is an in-memory accumulator, read back
++   // later), so there is nothing to flush; just don't append EOF as a
++   // bogus byte.
++   if (!traits_type::eq_int_type(c, traits_type::eof()))
++      data += traits_type::to_char_type(c);
++   return traits_type::not_eof(c);
+ }
+ //============================================================================

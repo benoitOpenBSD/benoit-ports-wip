@@ -1,0 +1,72 @@
+r2130
+fix CERR segfault on macOS
+
+Index: src/DiffOut.cc
+--- src/DiffOut.cc.orig
++++ src/DiffOut.cc
+@@ -30,8 +30,8 @@
+ #include "UTF8_string.hh"
+ 
+ //----------------------------------------------------------------------------
+-int
+-DiffOut::overflow(int c)
++DiffOut::int_type
++DiffOut::overflow(DiffOut::int_type c)
+ {
+    // process one output character c from APL.
+    //
+@@ -39,26 +39,36 @@ PERFORMANCE_START(cout_perf)
+    Output::set_color_mode(errout ? Output::COLM_UERROR
+                                  : Output::COLM_OUTPUT);
+ 
++   // overflow(EOF) is how ostream::flush()/sync() ask for "flush, nothing
++   // to insert": just don't treat it as a real character.
++   if (traits_type::eq_int_type(c, traits_type::eof()))
++      {
++        PERFORMANCE_END(fs_COUT_B, cout_perf, 1)
++        return traits_type::not_eof(c);
++      }
++
++const char ch = traits_type::to_char_type(c);
++
+    // expand LF to CRLF if desired
+    //
+-   if (expand_LF && c == '\n')   cout << "\r";
++   if (expand_LF && ch == '\n')   cout << "\r";
+ 
+-   if      (c == '\n')            Output::output_column = 0;
+-   else if ((c & 0x80) == 0)      ++Output::output_column;   // ASCII
+-   else if ((c & 0xC0) == 0xC0)   ++Output::output_column;   // first UTF
+-   cout << char(c);
++   if      (ch == '\n')             Output::output_column = 0;
++   else if ((ch & 0x80) == 0)       ++Output::output_column;   // ASCII
++   else if ((ch & 0xC0) == 0xC0)    ++Output::output_column;   // first UTF
++   cout << ch;
+ 
+    if (!InputFile::is_validating())
+       {
+         PERFORMANCE_END(fs_COUT_B, cout_perf, 1)
+-        return 0;
++        return traits_type::not_eof(c);
+       }
+ 
+-   if (c != '\n')   // not end of line
++   if (ch != '\n')   // not end of line
+       {
+-        aplout += c;
++        aplout += ch;
+         PERFORMANCE_END(fs_COUT_B, cout_perf, 1)
+-        return 0;
++        return traits_type::not_eof(c);
+       }
+ 
+    // complete APL output line received. Compare it with the reference (= the
+@@ -94,7 +104,7 @@ size_t diff_pos = 0;                 // the first mism
+    aplout.clear();
+    PERFORMANCE_END(fs_COUT_B, cout_perf, 1)
+    cout << flush;
+-   return 0;
++   return traits_type::not_eof(c);
+ }
+ //----------------------------------------------------------------------------
+ bool
